@@ -1,0 +1,24 @@
+services:
+  legacy-api:
+    build: ./legacy-api
+    environment:
+      API_KEY: dev-legacy-key
+      PORT: "3015"
+      LATENCY_MS: "0"   # try 3000 to see timeouts
+      FAIL_RATE: "0"    # try 0.5 to see random 503s
+    ports:
+      - "3015:3015"
+    expose:
+      - 3015
+    # readiness comes from the HEALTHCHECK declared in legacy-api/Dockerfile
+
+  agent:
+    build: ./agent
+    depends_on:
+      legacy-api:
+        condition: service_healthy
+    environment:
+      LEGACY_API_URL: http://legacy-api:3015
+      LEGACY_API_KEY: dev-legacy-key
+    stdin_open: true
+    tty: true
