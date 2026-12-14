@@ -20,5 +20,7 @@ services:
     environment:
       LEGACY_API_URL: http://legacy-api:3015
       LEGACY_API_KEY: dev-legacy-key
+    ports:
+      - "8145:8000"
     stdin_open: true
     tty: true

@@ -13,7 +13,7 @@ class Settings:
 
 def load_settings() -> Settings:
     return Settings(
-        legacy_api_url=os.getenv("LEGACY_API_URL", "http://localhost:3000"),
+        legacy_api_url=os.getenv("LEGACY_API_URL", "http://localhost:3015"),
         legacy_api_key=os.getenv("LEGACY_API_KEY", "dev-legacy-key"),
         legacy_timeout=float(os.getenv("LEGACY_TIMEOUT", "5")),
     )
